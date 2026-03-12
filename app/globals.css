@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-syne: 'Syne', sans-serif;
+    --font-dm-sans: 'DM Sans', sans-serif;
+    --navbar-height: 4.5rem;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-sans text-foreground bg-background antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-300 rounded-full;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl
+           bg-primary text-white font-semibold font-display text-sm tracking-wide
+           shadow-card hover:bg-primary-600 active:scale-[0.98]
+           transition-all duration-200 ease-out;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(27, 58, 107, 0.35);
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl
+           bg-accent text-white font-semibold font-display text-sm tracking-wide
+           shadow-cta hover:bg-accent-600 active:scale-[0.98]
+           transition-all duration-200 ease-out;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl
+           border-2 border-primary text-primary font-semibold font-display text-sm tracking-wide
+           hover:bg-primary hover:text-white active:scale-[0.98]
+           transition-all duration-200 ease-out;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg
+           text-primary-300 font-medium text-sm
+           hover:text-white hover:bg-white/10 active:scale-[0.98]
+           transition-all duration-200;
+  }
+
+  /* ── Cards ────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-card rounded-2xl shadow-card border border-border/50 overflow-hidden;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  /* ── Section Containers ──────────────────────────────────────── */
+  .section {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-content {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .section-label {
+    @apply text-accent font-display font-semibold text-sm tracking-[0.15em] uppercase;
+  }
+
+  .section-title {
+    @apply font-display font-bold text-foreground;
+  }
+
+  /* ── Trust Badge Strip ───────────────────────────────────────── */
+  .trust-badge {
+    @apply flex items-center gap-2 text-sm font-medium;
+  }
+
+  /* ── Navbar ──────────────────────────────────────────────────── */
+  .navbar-sticky {
+    @apply sticky top-0 z-50;
+    animation: navbarSlideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Animations ──────────────────────────────────────────────── */
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-6 transition-all duration-700 ease-out;
+  }
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Phone click-to-call pulse ring */
+  .ring-pulse {
+    animation: ringPulse 2s ease-out infinite;
+  }
+
+  @keyframes ringPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(42, 168, 196, 0.5); }
+    50%       { box-shadow: 0 0 0 12px rgba(42, 168, 196, 0); }
+  }
+
+  @keyframes navbarSlideDown {
+    from { transform: translateY(-100%); }
+    to   { transform: translateY(0); }
+  }
+}

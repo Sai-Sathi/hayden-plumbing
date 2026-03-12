@@ -1,0 +1,28 @@
+// Prisma schema for Hayden & Sons lead management
+// Run: npx prisma generate && npx prisma db push
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"  // Switch to "postgresql" for production
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id            Int      @id @default(autoincrement())
+  name          String
+  phone         String
+  email         String?
+  address       String?
+  city          String?
+  preferredDate String?
+  issueType     String
+  description   String?
+  status        String   @default("new")  // new | contacted | resolved
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("leads")
+}
